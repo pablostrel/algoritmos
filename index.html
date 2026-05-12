@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritmos y Programación I — Guía de Estudio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #222535;
+      --border: #2e3248;
+      --accent: #6c8eff;
+      --accent2: #a78bfa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --code-bg: #111827;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    nav {
+      width: 270px;
+      min-width: 270px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .nav-header {
+      padding: 22px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-header h1 { font-size: .95rem; font-weight: 700; color: var(--accent); }
+    .nav-header p  { font-size: .72rem; color: var(--muted); margin-top: 3px; }
+    .nav-section-title {
+      padding: 14px 18px 5px;
+      font-size: .63rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      font-size: .8rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all .13s;
+    }
+    nav a:hover { color: var(--text); background: var(--surface2); }
+    nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(108,142,255,.07); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    /* Page wrapper */
+    .page {
+      display: none;
+      padding: 44px 52px 80px;
+      max-width: 920px;
+      animation: fadeIn .18s ease;
+    }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Hero */
+    .hero { margin-bottom: 40px; }
+    .hero h2 {
+      font-size: 1.9rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p { margin-top: 10px; color: var(--muted); line-height: 1.7; max-width: 600px; }
+
+    /* Unit */
+    .unit { margin-bottom: 0; }
+    .unit-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .unit-num {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .85rem; color: #fff; flex-shrink: 0;
+    }
+    .unit-header h3 { font-size: 1.15rem; font-weight: 700; }
+    .unit-header .classes { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+
+    .unit-body { line-height: 1.75; color: #c8d0de; }
+    .unit-body p { margin-bottom: 13px; }
+    .unit-body ul { margin: 10px 0 14px 20px; }
+    .unit-body li { margin-bottom: 5px; }
+    .unit-body strong { color: var(--text); }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .chip {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 3px 11px;
+      font-size: .73rem; color: var(--accent);
+    }
+    .chip.green { color: var(--green); }
+    .chip.yellow { color: var(--yellow); }
+    .chip.red { color: var(--red); }
+
+    /* Code */
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 16px 18px; overflow-x: auto;
+      margin: 14px 0;
+      font-family: 'Fira Code','Cascadia Code','Consolas',monospace;
+      font-size: .8rem; line-height: 1.7;
+    }
+    code { font-family: inherit; }
+    .kw  { color: #c792ea; }
+    .cm  { color: #546e7a; font-style: italic; }
+    .str { color: #c3e88d; }
+    .num { color: #f78c6c; }
+    .fn  { color: #82aaff; }
+
+    /* Info / warn boxes */
+    .info-box {
+      background: rgba(108,142,255,.08); border: 1px solid rgba(108,142,255,.25);
+      border-radius: 9px; padding: 13px 16px; margin: 14px 0;
+      font-size: .83rem; line-height: 1.6;
+    }
+    .info-box .icon { margin-right: 5px; }
+    .warn-box {
+      background: rgba(251,191,36,.07); border: 1px solid rgba(251,191,36,.25);
+      border-radius: 9px; padding: 13px 16px; margin: 14px 0;
+      font-size: .83rem; line-height: 1.6; color: #f5d57a;
+    }
+
+    /* ── PRÁCTICA BLOCK ── */
+    .practica-toggle {
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .practica-toggle summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface2);
+      cursor: pointer;
+      user-select: none;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--green);
+      transition: background .15s;
+    }
+    .practica-toggle summary::-webkit-details-marker { display: none; }
+    .practica-toggle summary:hover { background: #2a2e45; }
+    .practica-toggle[open] summary { border-bottom: 1px solid var(--border); }
+    .practica-toggle summary .arrow {
+      margin-left: auto;
+      font-size: .7rem;
+      color: var(--muted);
+      transition: transform .2s;
+    }
+    .practica-toggle[open] summary .arrow { transform: rotate(90deg); }
+
+    .practica-body {
+      padding: 18px 22px;
+      font-size: .83rem;
+      line-height: 1.7;
+      color: #c8d0de;
+    }
+    .practica-body .ex-title {
+      font-weight: 700;
+      color: var(--text);
+      margin: 16px 0 5px;
+    }
+    .practica-body .ex-title:first-child { margin-top: 0; }
+    .practica-body ul { margin: 6px 0 10px 18px; }
+    .practica-body li { margin-bottom: 4px; }
+    .practica-body .hint {
+      background: rgba(52,211,153,.07);
+      border-left: 3px solid var(--green);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: .78rem;
+      color: #a7f3d0;
+    }
+    .practica-body pre {
+      font-size: .76rem;
+      padding: 12px 14px;
+    }
+
+    /* Prev/Next nav */
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+    .page-nav button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 16px;
+      color: var(--text);
+      font-size: .82rem;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .page-nav button:hover { border-color: var(--accent); color: var(--accent); }
+    .page-nav button:disabled { opacity: .3; cursor: default; pointer-events: none; }
+    .page-nav .page-indicator { font-size: .75rem; color: var(--muted); }
+
+    /* Divider (hidden between pages now) */
+    hr { display: none; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .82rem; }
+    th { background: var(--surface2); padding: 9px 13px; text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+    td { padding: 9px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── EXPLICACIÓN BLOCK ── */
+    .exp-toggle {
+      margin-top: 10px;
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .exp-toggle summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(167,139,250,.08);
+      cursor: pointer;
+      user-select: none;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--accent2);
+      transition: background .15s;
+    }
+    .exp-toggle summary::-webkit-details-marker { display: none; }
+    .exp-toggle summary:hover { background: rgba(167,139,250,.14); }
+    .exp-toggle[open] summary { border-bottom: 1px solid rgba(167,139,250,.2); }
+    .exp-toggle summary .arrow { margin-left: auto; font-size: .7rem; color: var(--muted); transition: transform .2s; }
+    .exp-toggle[open] summary .arrow { transform: rotate(90deg); }
+    .exp-body {
+      padding: 18px 22px;
+      font-size: .83rem;
+      line-height: 1.75;
+      color: #c8d0de;
+    }
+    .exp-body p { margin-bottom: 12px; }
+    .exp-body ul { margin: 6px 0 12px 18px; }
+    .exp-body li { margin-bottom: 4px; }
+    .exp-body strong { color: var(--text); }
+    .exp-body pre { font-size: .76rem; padding: 12px 14px; }
+    .exp-body h4 { color: var(--accent2); margin: 16px 0 6px; font-size: .84rem; }
+    .exp-body h4:first-child { margin-top: 0; }
+    .exp-body .trace {
+      background: rgba(167,139,250,.06);
+      border: 1px solid rgba(167,139,250,.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: .78rem;
+      font-family: 'Fira Code','Consolas',monospace;
+      color: #d8b4fe;
+      line-height: 1.8;
+    }
+    .exp-body .tip {
+      background: rgba(251,191,36,.07);
+      border-left: 3px solid var(--yellow);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: .78rem;
+      color: #fde68a;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      nav { width: 100%; height: auto; position: static; }
+      main { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav>
+  <div class="nav-header">
+    <h1>AyP I — Guía de Estudio</h1>
+    <p>Pascal · 2026</p>
+  </div>
+  <div class="nav-section-title">Unidades + Prácticas</div>
+  <a href="#" data-page="u1">1 · Introducción y Tipos Básicos</a>
+  <a href="#" data-page="u2">2 · Tipos Char y Boolean</a>
+  <a href="#" data-page="u3">3 · Iteración: while y for</a>
+  <a href="#" data-page="u4">4 · Modularización y Procedimientos</a>
+  <a href="#" data-page="u5">5 · Máximos y Mínimos</a>
+  <a href="#" data-page="u6">6 · Funciones y Alcance</a>
+  <a href="#" data-page="u7">7 · Registros y Strings</a>
+  <a href="#" data-page="u8">8 · Corte de Control</a>
+  <a href="#" data-page="u9">9 · Arreglos (Vectores)</a>
+  <a href="#" data-page="u10">10 · Recorridos y Vector Contador</a>
+  <a href="#" data-page="u11">11 · Búsqueda sin Orden</a>
+  <a href="#" data-page="u12">12 · Ordenación y Búsqueda Binaria</a>
+  <a href="#" data-page="u13">13 · Punteros y Listas</a>
+  <a href="#" data-page="u14">14 · Operaciones con Listas</a>
+  <div class="nav-section-title" style="margin-top:6px">Referencia</div>
+  <a href="#" data-page="tabla-tipos">Tipos de Datos</a>
+  <a href="#" data-page="tabla-control">Estructuras de Control</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ─── UNIDAD 1 ─── -->
+  <section class="unit page active" id="u1">
+  <div class="hero">
+    <h2>Algoritmos y Programación I</h2>
+    <p>Guía completa con teoría, ejemplos en <strong>Pascal</strong> y ejercicios de práctica. Expandí cada sección para ver los enunciados y ejemplos resueltos.</p>
+  </div>
+    <div class="unit-header">
+      <div class="unit-num">1</div>
+      <div><h3>Introducción a la Programación</h3><div class="classes">Clase 1 · Práctica 1</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Un <strong>programa</strong> combina un modelo (representación del problema) con datos. Todo programa Pascal tiene: cabecera, declaración de variables y bloque principal entre <code>begin</code> y <code>end.</code></p>
+      <div class="chips">
+        <span class="chip">program</span><span class="chip">var</span><span class="chip">integer</span>
+        <span class="chip">real</span><span class="chip">const</span><span class="chip">read / write</span><span class="chip">div / mod</span>
+      </div>
+      <pre><code><span class="kw">program</span> <span class="fn">MiPrimerPrograma</span>;
+<span class="kw">const</span>
+  PI = <span class="num">3.14</span>;
+<span class="kw">var</span>
+  a, b : <span class="kw">integer</span>;
+  prom : <span class="kw">real</span>;
+<span class="kw">begin</span>
+  read(a);
+  read(b);
+  prom := (a + b) / <span class="num">2</span>;
+  write(<span class="str">'Promedio: '</span>, prom);
+<span class="kw">end.</span></code></pre>
+      <table>
+        <tr><th>Tipo</th><th>Qué almacena</th><th>Ejemplo</th></tr>
+        <tr><td><code>integer</code></td><td>Números enteros</td><td>42, -7, 0</td></tr>
+        <tr><td><code>real</code></td><td>Números con decimales</td><td>3.14, -0.5</td></tr>
+      </table>
+      <div class="info-box"><span class="icon">💡</span> <code>div</code> devuelve la parte entera (<code>7 div 2 = 3</code>). <code>mod</code> devuelve el resto (<code>7 mod 2 = 1</code>). Muy útil para saber si un número es par: <code>n mod 2 = 0</code>.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 1 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Enunciados simples</div>
+        <ul>
+          <li>a. Calcular e imprimir el promedio de 2 números enteros leídos del teclado.</li>
+          <li>b. Leer base y altura de un rectángulo e imprimir el área (<code>base * altura</code>) y el perímetro (<code>2*base + 2*altura</code>).</li>
+          <li>c. Declarar una constante entre 10 y 20, leer un número e informar el resultado de multiplicar constante × número.</li>
+          <li>d. Declarar una constante entre 50 y 100, leer un número e informar la división constante / número.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — div y mod</div>
+        <ul>
+          <li>a. Leer dos enteros y calcular la división entera y el resto.</li>
+          <li>b. Leer una cantidad de minutos e informar cuántas horas y minutos restantes representa. Ej: 185 minutos → 3 horas y 5 minutos.</li>
+        </ul>
+        <div class="hint">💡 Para convertir minutos: horas = minutos <code>div</code> 60, resto = minutos <code>mod</code> 60.</div>
+        <div class="ex-title">Ejercicio 3 — Círculo</div>
+        <ul>
+          <li>Leer el diámetro D de un círculo e imprimir el radio (D/2), el área (PI × R²) y el perímetro (D × PI).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Conversión de moneda</div>
+        <ul>
+          <li>Leer el monto en dólares, el valor del dólar en pesos y el porcentaje de comisión bancaria. Calcular e informar el total en pesos con comisión incluida.</li>
+          <li>Ej: 10 dólares × $1425 + 4% comisión = $14.820.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button disabled>← Anterior</button><span class="page-indicator">1 / 16</span><button onclick="showPage('u2')">Siguiente: 2 · Char y Boolean →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Práctica 1 <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Estructura de un programa Pascal</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">ejemploPascal</span>;
+<span class="kw">var</span>
+  <span class="cm">{ variables del programa }</span>
+<span class="kw">begin</span>
+  <span class="cm">{ cuerpo del programa }</span>
+<span class="kw">end.</span></code></pre>
+        <h4>Tipos de variables</h4>
+        <table>
+          <tr><th>Tipo</th><th>Datos</th></tr>
+          <tr><td><code>integer</code></td><td>Números enteros</td></tr>
+          <tr><td><code>real</code></td><td>Números reales (decimales)</td></tr>
+          <tr><td><code>boolean</code></td><td>True / False</td></tr>
+          <tr><td><code>char</code></td><td>Un carácter</td></tr>
+        </table>
+        <h4>Ejemplo resuelto — suma de dos enteros</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">ejercicio</span>;
+<span class="kw">var</span>
+  num1, num2, suma: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  read(num1);
+  read(num2);
+  suma := num1 + num2;
+  write(<span class="str">'El resultado es: '</span>, suma);
+<span class="kw">end.</span></code></pre>
+        <div class="tip">⚠️ Para dar valor a una variable se usa <code>:=</code> (asignación). Para leer del teclado: <code>read(variable)</code>. Para imprimir: <code>write(variable)</code>.</div>
+        <h4>Para pensar</h4>
+        <ul>
+          <li>¿Qué cambiarías para informar también los números que se sumaron?</li>
+          <li>¿Y para informar el doble del resultado?</li>
+        </ul>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 2 ─── -->
+  <section class="unit page" id="u2">
+    <div class="unit-header">
+      <div class="unit-num">2</div>
+      <div><h3>Tipos Char, Boolean y la Decisión IF</h3><div class="classes">Clase 2 · Práctica 2</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Pascal maneja <strong>caracteres</strong> (<code>char</code>) y <strong>valores lógicos</strong> (<code>boolean</code>). La estructura <code>if-then-else</code> permite tomar decisiones según se cumpla o no una condición.</p>
+      <div class="chips">
+        <span class="chip">boolean</span><span class="chip">char</span><span class="chip">true / false</span>
+        <span class="chip">and / or / not</span><span class="chip">if-then-else</span>
+      </div>
+      <pre><code><span class="kw">program</span> <span class="fn">EjemploDecision</span>;
+<span class="kw">var</span>
+  nota : <span class="kw">real</span>;
+<span class="kw">begin</span>
+  read(nota);
+  <span class="kw">if</span> nota >= <span class="num">6.0</span> <span class="kw">then</span>
+    write(<span class="str">'Aprobado'</span>)
+  <span class="kw">else</span>
+    write(<span class="str">'Desaprobado'</span>);
+<span class="kw">end.</span></code></pre>
+      <div class="info-box"><span class="icon">💡</span> El tipo <code>char</code> usa la <strong>tabla ASCII</strong> para ordenar caracteres. Por eso <code>'A' &lt; 'Z'</code> y <code>'a' &gt; 'Z'</code> (las minúsculas tienen códigos mayores). Para verificar si un char es numérico: <code>(c &gt;= '0') and (c &lt;= '9')</code>.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 2 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Decisiones simples</div>
+        <ul>
+          <li>a. Leer 2 números e imprimir el mayor.</li>
+          <li>b. Leer un número e imprimirlo solo si es par Y mayor que 10.</li>
+          <li>c. Leer un número e imprimirlo si es múltiplo de 3 O múltiplo de 5.</li>
+          <li>d. Leer una edad e informar: 1 (preescolar &lt;7), 2 (primaria 7–12), 3 (secundaria 13–18), 4 (universitario &gt;18).</li>
+          <li>e. Leer año de nacimiento e informar generación: "A" (antes de 1946), "B" (Baby Boomer 1946–1964), "X" (1965–1980), "M" (Millennials 1981–1996), "Z" (1997–presente).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Char y boolean</div>
+        <ul>
+          <li>Leer un carácter y almacenar en una variable booleana <code>true</code> si es numérico (<code>'0'</code>–<code>'9'</code>), <code>false</code> en caso contrario.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — División segura</div>
+        <ul>
+          <li>Leer dos números. Calcular e informar la división del primero por el segundo, <strong>pero sin realizarla si el segundo es cero</strong>.</li>
+        </ul>
+        <div class="hint">💡 Antes de dividir, verificar con <code>if (b &lt;&gt; 0) then</code>.</div>
+        <div class="ex-title">Ejercicio 4 — Teatro</div>
+        <ul>
+          <li>Leer precio de entrada, edad del comprador y tipo de función ('N' normal / 'E' especial).</li>
+          <li>Aplicar descuentos: 50% si menor de 12 años, 30% si mayor de 65.</li>
+          <li>Agregar recargo del 20% si la función es especial.</li>
+          <li>Informar el precio final.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u1')">← 1 · Introducción</button><span class="page-indicator">2 / 16</span><button onclick="showPage('u3')">Siguiente: 3 · while y for →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Lógica y decisión <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Lógica proposicional</h4>
+        <p>Una <strong>proposición</strong> es una afirmación que puede ser Verdadera o Falsa. Las proposiciones se combinan con operadores lógicos:</p>
+        <table>
+          <tr><th>Operador</th><th>Pascal</th><th>Es verdadero cuando…</th></tr>
+          <tr><td>Conjunción (Y)</td><td><code>and</code></td><td>Ambas proposiciones son verdaderas</td></tr>
+          <tr><td>Disyunción (O)</td><td><code>or</code></td><td>Al menos una es verdadera</td></tr>
+          <tr><td>Negación (No)</td><td><code>not</code></td><td>La proposición es falsa</td></tr>
+        </table>
+        <h4>Sintaxis del if</h4>
+        <pre><code><span class="kw">if</span> (condición) <span class="kw">then</span>
+  acción;                  <span class="cm">{ una sola acción }</span>
+
+<span class="kw">if</span> (condición) <span class="kw">then</span>
+<span class="kw">begin</span>
+  acción1;
+  acción2;
+<span class="kw">end</span>
+<span class="kw">else</span>
+<span class="kw">begin</span>
+  acción3;
+  acción4;
+<span class="kw">end</span>;                      <span class="cm">{ con else y múltiples acciones }</span></code></pre>
+        <h4>Ejemplo 1 — Suma mayor que 50</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">sumaMayor50</span>;
+<span class="kw">var</span> numero1, numero2, res: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  readln(numero1);  readln(numero2);
+  res := numero1 + numero2;
+  <span class="kw">if</span> (res > <span class="num">50</span>) <span class="kw">then</span>
+    writeln(<span class="str">'El resultado es: '</span>, res);
+<span class="kw">end.</span></code></pre>
+        <h4>Ejemplo 2 — Nota de examen</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">notaExamen</span>;
+<span class="kw">var</span> nota: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  readln(nota);
+  <span class="kw">if</span> (nota >= <span class="num">4</span>) <span class="kw">then</span>
+    writeln(<span class="str">'El alumno aprobó'</span>)
+  <span class="kw">else</span>
+    writeln(<span class="str">'El alumno no aprobó'</span>);
+<span class="kw">end.</span></code></pre>
+        <h4>Ejemplo 3 — Condiciones compuestas</h4>
+        <pre><code><span class="cm">{ Par Y mayor que 10 }</span>
+<span class="kw">if</span> (num <span class="kw">mod</span> <span class="num">2</span> = <span class="num">0</span>) <span class="kw">and</span> (num > <span class="num">10</span>) <span class="kw">then</span>
+  write(<span class="str">'par y mayor que 10'</span>);
+
+<span class="cm">{ Vocal }</span>
+<span class="kw">if</span> (car = <span class="str">'a'</span>) <span class="kw">or</span> (car = <span class="str">'e'</span>) <span class="kw">or</span> (car = <span class="str">'i'</span>) <span class="kw">or</span> (car = <span class="str">'o'</span>) <span class="kw">or</span> (car = <span class="str">'u'</span>) <span class="kw">then</span>
+  write(<span class="str">'es vocal'</span>);</code></pre>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 3 ─── -->
+  <section class="unit page" id="u3">
+    <div class="unit-header">
+      <div class="unit-num">3</div>
+      <div><h3>Iteración: while y for</h3><div class="classes">Clase 3 · Práctica 3</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Las <strong>estructuras iterativas</strong> repiten un bloque múltiples veces. <code>while</code> se usa cuando la cantidad de repeticiones es desconocida; <code>for</code> cuando es fija.</p>
+      <div class="chips">
+        <span class="chip">while ... do</span><span class="chip">for ... to ... do</span><span class="chip">centinela / condición de fin</span>
+      </div>
+      <pre><code><span class="cm">{ while: leer edades hasta -1, contar las pares }</span>
+<span class="kw">var</span> edad, total : <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  total := <span class="num">0</span>;
+  read(edad);
+  <span class="kw">while</span> (edad &lt;&gt; -<span class="num">1</span>) <span class="kw">do</span>
+  <span class="kw">begin</span>
+    <span class="kw">if</span> (edad <span class="kw">mod</span> <span class="num">2</span> = <span class="num">0</span>) <span class="kw">then</span> total := total + <span class="num">1</span>;
+    read(edad);
+  <span class="kw">end</span>;
+  write(total);
+<span class="kw">end.</span></code></pre>
+      <div class="warn-box">⚠️ En <code>while</code>: leer el primer dato <strong>antes</strong> del ciclo y también <strong>al final</strong> del cuerpo. Si olvidás releer al final, el programa se cuelga en un bucle infinito.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 3 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — for con acumulador</div>
+        <ul>
+          <li>Leer 15 números enteros e informar la suma total.</li>
+          <li>Modificación: también informar cuántos son mayores a 10.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — while con centinela y límite</div>
+        <ul>
+          <li>Leer números reales hasta que se ingrese 0. Informar la cantidad leída.</li>
+          <li>Modificación: leer a lo sumo 10 números. La lectura finaliza al ingresar 0 <em>o</em> al llegar al décimo. Si no se ingresó 0, informar "No se ha ingresado el 0".</li>
+        </ul>
+        <div class="hint">💡 Condición doble en el while: <code>(num &lt;&gt; 0) and (cantidad &lt; 10)</code>.</div>
+        <div class="ex-title">Ejercicio 3 — Ventas semanales</div>
+        <ul>
+          <li>Leer el monto vendido en cada uno de los 7 días. Informar el total de la semana y el promedio diario.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Mayor/menor de edad</div>
+        <ul>
+          <li>Leer 15 edades e informar cuántas son de mayores de edad (≥18) y cuántas de menores.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Porcentaje pares/impares</div>
+        <ul>
+          <li>Leer 50 números enteros. Informar el porcentaje de pares y el de impares.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 6 — Porcentaje positivos/negativos</div>
+        <ul>
+          <li>Leer enteros hasta ingresar 0. Informar el porcentaje de positivos y de negativos.</li>
+        </ul>
+        <div class="hint">💡 Porcentaje = (cantidad / total) × 100.</div>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u2')">← 2 · Char y Boolean</button><span class="page-indicator">3 / 16</span><button onclick="showPage('u4')">Siguiente: 4 · Procedimientos →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — while, for y ejemplos resueltos <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>while — ejemplo resuelto</h4>
+        <pre><code><span class="cm">{ Leer enteros hasta 0, informar cantidad leídos }</span>
+<span class="kw">program</span> <span class="fn">numeros</span>;
+<span class="kw">var</span> numero, cant: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  cant := <span class="num">0</span>;
+  readln(numero);
+  <span class="kw">while</span> (numero &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    cant := cant + <span class="num">1</span>;
+    readln(numero);
+  <span class="kw">end</span>;
+  writeln(<span class="str">'Cantidad leída: '</span>, cant);
+<span class="kw">end.</span></code></pre>
+        <h4>Variante — contar menores que 100</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">ejercicioExp1</span>;
+<span class="kw">var</span> numero, cant: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  cant := <span class="num">0</span>;
+  readln(numero);
+  <span class="kw">while</span> (numero &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    <span class="kw">if</span> (numero &lt; <span class="num">100</span>) <span class="kw">then</span>
+      cant := cant + <span class="num">1</span>;
+    readln(numero);
+  <span class="kw">end</span>;
+  writeln(<span class="str">'Cantidad de menores que 100: '</span>, cant);
+<span class="kw">end.</span></code></pre>
+        <h4>for — ejemplo resuelto</h4>
+        <pre><code><span class="cm">{ Leer 10 enteros e informar la suma }</span>
+<span class="kw">program</span> <span class="fn">suma</span>;
+<span class="kw">var</span> i, numero, res: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  res := <span class="num">0</span>;
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">10</span> <span class="kw">do</span> <span class="kw">begin</span>
+    readln(numero);
+    res := res + numero;
+  <span class="kw">end</span>;
+  writeln(<span class="str">'La suma es: '</span>, res);
+<span class="kw">end.</span></code></pre>
+        <h4>¿Qué imprime? (para resolver)</h4>
+        <pre><code><span class="kw">program</span> <span class="fn">queImprime2</span>;
+<span class="kw">var</span> i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">5</span> <span class="kw">do</span>
+    <span class="kw">if</span> ((i <span class="kw">mod</span> <span class="num">2</span>) = <span class="num">0</span>) <span class="kw">then</span>
+      writeln(i);
+<span class="kw">end.</span></code></pre>
+        <div class="tip">👉 Imprime: 2 y 4 (solo los valores pares del rango 1–5).</div>
+        <div class="tip">⚠️ Nunca modificar la variable de control de un <code>for</code> dentro del cuerpo — puede causar un bucle infinito.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 4 ─── -->
+  <section class="unit page" id="u4">
+    <div class="unit-header">
+      <div class="unit-num">4</div>
+      <div><h3>Modularización y Procedimientos</h3><div class="classes">Clases 4–5 · Práctica 4</div></div>
+    </div>
+    <div class="unit-body">
+      <p><strong>Modularizar</strong> = dividir el problema en partes con tareas específicas. Los <em>procedimientos</em> encapsulan acciones. Ventajas: legibilidad, reusabilidad, mantenimiento.</p>
+      <div class="chips">
+        <span class="chip">procedure</span><span class="chip">parámetros por valor</span><span class="chip green">var → por referencia</span>
+      </div>
+      <pre><code><span class="cm">{ Sin "var" → copia. Con "var" → el original cambia. }</span>
+<span class="kw">procedure</span> <span class="fn">duplicar</span>(<span class="kw">var</span> n : <span class="kw">integer</span>);
+<span class="kw">begin</span>
+  n := n * <span class="num">2</span>;
+<span class="kw">end</span>;
+
+<span class="kw">var</span> x : <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  x := <span class="num">5</span>;
+  duplicar(x);
+  write(x); <span class="cm">{ imprime 10 }</span>
+<span class="kw">end.</span></code></pre>
+      <div class="info-box"><span class="icon">📌</span> Usá <code>var</code> cuando el procedimiento necesite <strong>devolver</strong> algo o modificar la variable original. Sin <code>var</code>, trabaja con una copia.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 4 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Suma con módulo</div>
+        <ul>
+          <li>a. Hacer un módulo que reciba dos enteros y retorne su suma.</li>
+          <li>b. Programa que lea dos enteros e informe la suma usando el módulo del punto a.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Contar impares</div>
+        <ul>
+          <li>a. Módulo que lea enteros hasta un valor negativo y retorne la cantidad de impares.</li>
+          <li>b. Programa que invoque el módulo e informe el resultado.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Promedio de alturas</div>
+        <ul>
+          <li>a. Procedimiento que reciba la cantidad de personas, lea sus alturas y retorne el promedio.</li>
+          <li>b. Programa que procese 30 personas con ese módulo.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Análisis de alcance (¿qué imprime?)</div>
+        <pre><code><span class="kw">procedure</span> <span class="fn">suma</span>(num1: <span class="kw">integer</span>; <span class="kw">var</span> num2: <span class="kw">integer</span>);
+<span class="kw">begin</span>
+  num2 := num1 + num2;
+  num1 := <span class="num">0</span>;
+<span class="kw">end</span>;
+<span class="kw">var</span> i, x: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  read(x); <span class="cm">{ lee 10 }</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">5</span> <span class="kw">do</span>
+    suma(i, x);
+  write(x);
+<span class="kw">end</span>.</code></pre>
+        <ul>
+          <li>a. ¿Qué imprime si x = 10? (respuesta: 10+1+2+3+4+5 = 25)</li>
+          <li>b. ¿Qué pasa si <code>num2</code> se quita el <code>var</code>? (x no cambia, imprime 10)</li>
+          <li>c. ¿Qué pasa si <em>ambos</em> llevan <code>var</code>?</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Personas con DNI y sueldo</div>
+        <ul>
+          <li>Leer DNI, edad, estado civil ('s','c','d','v') e ingresos de los últimos 12 recibos, hasta DNI = -1. Calcular:</li>
+          <li>a. Ingreso promedio de las personas.</li>
+          <li>b. Cantidad de personas mayores de 30 años O casadas.</li>
+          <li>c. Porcentaje con ingreso promedio menor a $500.000.</li>
+        </ul>
+        <div class="hint">💡 Modularizá: un módulo para leer los 12 sueldos y retornar el promedio, otro para los conteos.</div>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u3')">← 3 · while y for</button><span class="page-indicator">4 / 16</span><button onclick="showPage('u5')">Siguiente: 5 · Máximos y Mínimos →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Parámetros por valor vs referencia <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Parámetros por valor — el original NO cambia</h4>
+        <p>Se hace una copia del valor. Dentro del módulo se puede modificar esa copia, pero el llamador no ve el cambio.</p>
+        <pre><code><span class="kw">procedure</span> <span class="fn">uno</span>(a: <span class="kw">integer</span>);  <span class="cm">{ a es copia de x }</span>
+<span class="kw">var</span> total: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  total := <span class="num">3</span>;
+  total := total + a;    <span class="cm">{ total = 33 }</span>
+  a := a + <span class="num">1</span>;           <span class="cm">{ a = 31, pero x sigue siendo 30 }</span>
+  writeln(total);        <span class="cm">{ → 33 }</span>
+  writeln(a);            <span class="cm">{ → 31 }</span>
+<span class="kw">end</span>;
+<span class="kw">var</span> x: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  x := <span class="num">30</span>;
+  uno(x);
+  writeln(x);            <span class="cm">{ → 30  (x NO cambió) }</span>
+<span class="kw">end.</span></code></pre>
+        <h4>Parámetros por referencia (var) — el original SÍ cambia</h4>
+        <p>El parámetro formal recibe la dirección de memoria de la variable actual. Ambos "comparten" el mismo espacio.</p>
+        <pre><code><span class="kw">procedure</span> <span class="fn">uno</span>(<span class="kw">var</span> a: <span class="kw">integer</span>);  <span class="cm">{ a ES x, misma memoria }</span>
+<span class="kw">var</span> total: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  total := <span class="num">3</span>;
+  total := total + a;    <span class="cm">{ total = 33 }</span>
+  a := a + <span class="num">1</span>;           <span class="cm">{ a = 31 → x también es 31 }</span>
+  writeln(total);        <span class="cm">{ → 33 }</span>
+  writeln(a);            <span class="cm">{ → 31 }</span>
+<span class="kw">end</span>;
+<span class="kw">var</span> x: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  x := <span class="num">30</span>;
+  uno(x);
+  writeln(x);            <span class="cm">{ → 31  (x SÍ cambió) }</span>
+<span class="kw">end.</span></code></pre>
+        <div class="tip">📌 Regla práctica: usá <code>var</code> cuando el módulo deba <em>devolver</em> un resultado o modificar la variable del llamador. Sin <code>var</code> solo recibís información de entrada.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 5 ─── -->
+  <section class="unit page" id="u5">
+    <div class="unit-header">
+      <div class="unit-num">5</div>
+      <div><h3>Cálculo de Máximos y Mínimos</h3><div class="classes">Clase 5 · Práctica 5</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Patrón clásico: recorrer una secuencia y quedarse con el mayor (o menor). Inicializar el máximo con un valor "neutro" y actualizar en cada paso.</p>
+      <pre><code><span class="kw">procedure</span> <span class="fn">actualizarMax</span>(valorActual : <span class="kw">real</span>; <span class="kw">var</span> max : <span class="kw">real</span>);
+<span class="kw">begin</span>
+  <span class="kw">if</span> (valorActual > max) <span class="kw">then</span>
+    max := valorActual;
+<span class="kw">end</span>;</code></pre>
+      <div class="info-box"><span class="icon">💡</span> Si también necesitás guardar el <em>legajo/día/código</em> del máximo, actualizá esa variable en el mismo <code>if</code>.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 5 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Temperatura máxima</div>
+        <ul>
+          <li>a. Módulo que lea la temperatura media de los últimos 7 días y retorne la mayor.</li>
+          <li>b. Modificar para que también retorne el <em>día</em> (número de orden 1–7) en que se registró.</li>
+          <li>c. Programa principal que invoque el módulo e informe temperatura y día.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Dos mínimos</div>
+        <ul>
+          <li>a. Módulo que lea 1000 enteros y retorne los <strong>dos valores mínimos</strong> encontrados.</li>
+          <li>b. Modificar para que la lectura finalice al leer 0 en lugar de leer exactamente 1000.</li>
+        </ul>
+        <div class="hint">💡 Mantené dos variables: min1 y min2. Si el nuevo valor es menor que min1, desplazá: min2 ← min1 y min1 ← nuevo.</div>
+        <div class="ex-title">Ejercicio 3 — Juegos de consola</div>
+        <ul>
+          <li>Leer códigos de productos (juegos) con cantidad vendida y precio unitario, hasta código 0.</li>
+          <li>Informar: el código que más se vendió (en unidades) y el que menos recaudó (cantidad × precio).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Inflación</div>
+        <ul>
+          <li>Leer las tasas de inflación de los últimos 12 meses.</li>
+          <li>a. Informar la tasa máxima registrada.</li>
+          <li>b. Informar además en qué mes (1–12) se produjo.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Local de ropa (anidado)</div>
+        <ul>
+          <li>Para cada uno de los 31 días del mes, leer montos de ventas hasta leer 0.</li>
+          <li>a. Informar la cantidad de ventas por día.</li>
+          <li>b. Monto total acumulado del mes.</li>
+          <li>c. Día con mayor cantidad de ventas.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u4')">← 4 · Procedimientos</button><span class="page-indicator">5 / 16</span><button onclick="showPage('u6')">Siguiente: 6 · Funciones →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Traza de máximos <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Cómo funciona paso a paso — un máximo</h4>
+        <div class="trace">
+max = -1
+── lee 51 → ¿51 &gt; -1? sí → max = 51
+── lee 40 → ¿40 &gt; 51? no → max sigue 51
+── lee 132 → ¿132 &gt; 51? sí → max = 132
+── lee 90 → ¿90 &gt; 132? no → max sigue 132
+── lee 0 → fin
+Resultado: 132</div>
+        <pre><code><span class="kw">program</span> <span class="fn">valorMaximo</span>;
+<span class="kw">var</span> nro, max: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  max := -<span class="num">1</span>;
+  readln(nro);
+  <span class="kw">while</span> (nro &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    <span class="kw">if</span> (nro > max) <span class="kw">then</span> max := nro;
+    readln(nro);
+  <span class="kw">end</span>;
+  writeln(<span class="str">'El número más alto fue: '</span>, max);
+<span class="kw">end.</span></code></pre>
+        <h4>Dos máximos — traza</h4>
+        <div class="trace">
+max1=-1, max2=-1
+── lee 51 → 51&gt;max1(-1) → max2=max1=-1, max1=51
+── lee 40 → 40&lt;max1(51), 40&gt;max2(-1) → max2=40
+── lee 132 → 132&gt;max1(51) → max2=51, max1=132
+── lee 42 → 42&lt;max1(132), 42&lt;max2(51) → nada
+── lee 0 → fin
+Resultado: max1=132, max2=51</div>
+        <pre><code><span class="kw">procedure</span> <span class="fn">DosMaximos</span>(<span class="kw">var</span> max1, max2: <span class="kw">integer</span>);
+<span class="kw">var</span> n: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  max1 := -<span class="num">1</span>;  max2 := -<span class="num">1</span>;
+  read(n);
+  <span class="kw">while</span> (n &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    <span class="kw">if</span> (n > max1) <span class="kw">then</span> <span class="kw">begin</span>
+      max2 := max1;
+      max1 := n;
+    <span class="kw">end</span> <span class="kw">else if</span> (n > max2) <span class="kw">then</span>
+      max2 := n;
+    read(n);
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 Clave: cuando el nuevo valor supera a max1, primero guardás max1 en max2 (para no perderlo) y luego actualizás max1.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 6 ─── -->
+  <section class="unit page" id="u6">
+    <div class="unit-header">
+      <div class="unit-num">6</div>
+      <div><h3>Funciones y Alcance de Variables</h3><div class="classes">Clase 6 · Práctica 6</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Una <strong>función</strong> retorna un único valor. Se invoca dentro de expresiones. El retorno se asigna al nombre de la función.</p>
+      <div class="chips">
+        <span class="chip">function nombre(...): tipo</span><span class="chip">variables locales</span><span class="chip">alcance</span>
+      </div>
+      <pre><code><span class="kw">function</span> <span class="fn">factorial</span>(n : <span class="kw">integer</span>) : <span class="kw">integer</span>;
+<span class="kw">var</span> i, res : <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  res := <span class="num">1</span>;
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> n <span class="kw">do</span>
+    res := res * i;
+  factorial := res; <span class="cm">{ así se retorna }</span>
+<span class="kw">end</span>;</code></pre>
+      <div class="warn-box">⚠️ Las variables declaradas dentro de un módulo son <em>locales</em>: no existen fuera de él. Una variable local con el mismo nombre que una global no las mezcla.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 6 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — ¿Qué imprime? (alcance)</div>
+        <ul>
+          <li>Analizar 3 programas con variables locales y globales del mismo nombre. Determinar qué imprime cada uno antes de ejecutarlo.</li>
+        </ul>
+        <div class="hint">💡 Regla: dentro de un módulo, la variable local "tapa" a la global del mismo nombre. Al salir del módulo, la global recupera su valor.</div>
+        <div class="ex-title">Ejercicio 2 — Identificar el error</div>
+        <ul>
+          <li>Dado un programa con una función que se invoca como si fuera un procedimiento (<code>cuatro;</code> en lugar de <code>a := cuatro;</code>), identificar el error.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Función calcularPromedio</div>
+        <ul>
+          <li>a. La función está incompleta (falta el retorno). ¿Qué se debe agregar?</li>
+          <li>b. El programa principal invoca la función dos veces innecesariamente. ¿Cómo optimizarlo con una sola invocación?</li>
+          <li>c. Con suma=48 y cant=6, ¿qué imprime el programa original, tras el fix a), y tras el fix b)?</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Invocaciones válidas</div>
+        <ul>
+          <li>Dada una función <code>cuadrado(n: integer): integer</code>, marcar cuáles de estas invocaciones son válidas:</li>
+          <li>a. <code>Write(cuadrado(8))</code> ✅</li>
+          <li>b. <code>c := cuadrado(8); Write(cuadrado)</code> ❌ (falta paréntesis)</li>
+          <li>c. <code>if cuadrado = 64</code> ❌ (falta argumento)</li>
+          <li>d. <code>cuadrado(8)</code> ❌ (se descarta el valor)</li>
+          <li>e. <code>c := cuadrado(8); Write(c)</code> ✅</li>
+          <li>g. <code>if cuadrado(8) = 64 then</code> ✅</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Sumatoria</div>
+        <ul>
+          <li>Módulo que reciba n y calcule la sumatoria 1+2+…+n.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 6 — Factorial</div>
+        <ul>
+          <li>Módulo que reciba n y retorne n! (n factorial). Ej: 6! = 720.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 7 — Potencia</div>
+        <ul>
+          <li>a. Módulo que reciba z y n y retorne z<sup>n</sup>.</li>
+          <li>b. Programa que lea B y k, e informe B², B³ y B<sup>k</sup> usando el módulo.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u5')">← 5 · Máximos y Mínimos</button><span class="page-indicator">6 / 16</span><button onclick="showPage('u7')">Siguiente: 7 · Registros y Strings →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Funciones: sintaxis e invocación <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Declaración de una función</h4>
+        <pre><code><span class="kw">function</span> <span class="fn">nombre</span>(lista de parámetros) : tipo;
+<span class="kw">var</span>
+  <span class="cm">{ variables locales }</span>
+<span class="kw">begin</span>
+  <span class="cm">{ cuerpo }</span>
+  nombre := VALOR;   <span class="cm">{ retorno obligatorio }</span>
+<span class="kw">end</span>;</code></pre>
+        <h4>Formas válidas de invocar una función</h4>
+        <pre><code><span class="cm">{ 1. Asignando a variable }</span>
+c := factorial(num);
+
+<span class="cm">{ 2. Dentro de un write }</span>
+writeln(<span class="str">'El factorial de '</span>, num, <span class="str">' es '</span>, factorial(num));
+
+<span class="cm">{ 3. En una condición }</span>
+<span class="kw">if</span> verificar(carac) <span class="kw">then</span>
+  write(<span class="str">'es numérico'</span>);</code></pre>
+        <h4>Ejemplo completo — factorial</h4>
+        <pre><code><span class="kw">function</span> <span class="fn">factorial</span>(n: <span class="kw">integer</span>): <span class="kw">integer</span>;
+<span class="kw">var</span> i, fac: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  fac := <span class="num">1</span>;
+  <span class="kw">for</span> i := <span class="num">2</span> <span class="kw">to</span> n <span class="kw">do</span>
+    fac := fac * i;
+  factorial := fac;
+<span class="kw">end</span>;
+
+<span class="kw">var</span> num, c: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  readln(num);
+  <span class="kw">while</span> (num > <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    c := factorial(num);
+    writeln(<span class="str">'El factorial de '</span>, num, <span class="str">' es: '</span>, c);
+    readln(num);
+  <span class="kw">end</span>;
+<span class="kw">end.</span></code></pre>
+        <h4>Ejemplo — verificar si un carácter es numérico</h4>
+        <pre><code><span class="kw">function</span> <span class="fn">verificar</span>(caracter: <span class="kw">char</span>): <span class="kw">boolean</span>;
+<span class="kw">begin</span>
+  verificar := (caracter >= <span class="str">'0'</span>) <span class="kw">and</span> (caracter <= <span class="str">'9'</span>);
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">⚠️ Las funciones solo admiten parámetros <strong>por valor</strong> (sin <code>var</code>). El retorno se hace asignando al nombre de la función, no con un <code>return</code>.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 7 ─── -->
+  <section class="unit page" id="u7">
+    <div class="unit-header">
+      <div class="unit-num">7</div>
+      <div><h3>Tipo String y Registros</h3><div class="classes">Clases 7–8 · Práctica 7</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Un <strong>registro</strong> (<code>record</code>) agrupa campos de distintos tipos bajo un nombre. El <strong>string</strong> soporta comparación y concatenación con <code>+</code>.</p>
+      <div class="chips">
+        <span class="chip">record ... end</span><span class="chip">string</span><span class="chip">variable.campo</span><span class="chip green">registros anidados</span>
+      </div>
+      <pre><code><span class="kw">type</span>
+  fecha = <span class="kw">record</span>
+    dia, mes, anio : <span class="kw">integer</span>;
+  <span class="kw">end</span>;
+  persona = <span class="kw">record</span>
+    nombre     : <span class="kw">string</span>;
+    edad       : <span class="kw">integer</span>;
+    nacimiento : fecha;
+  <span class="kw">end</span>;
+<span class="kw">var</span> p : persona;
+<span class="kw">begin</span>
+  p.nombre := <span class="str">'Ana'</span>;
+  p.nacimiento.dia := <span class="num">5</span>;
+  writeln(p.nombre, <span class="str">' nació el '</span>, p.nacimiento.dia);
+<span class="kw">end.</span></code></pre>
+      <div class="info-box"><span class="icon">📌</span> Para leer un campo de registro anidado, accedé campo a campo: <code>read(p.nacimiento.dia)</code>. No se puede <code>read(p.nacimiento)</code> directamente.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 7 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Persona mayor y menor</div>
+        <ul>
+          <li>Declarar un registro persona (nombre, edad).</li>
+          <li>Módulo que lea y retorne una persona.</li>
+          <li>Programa que lea personas hasta "ZZZ" e informe el nombre del más viejo y del más joven.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Alumnos (programa incompleto)</div>
+        <ul>
+          <li>Dado un registro alumno (código, nombre, promedio) con su procedimiento <code>leer</code>:</li>
+          <li>a. Completar el programa principal para contar cuántos alumnos se leyeron (fin: código=0).</li>
+          <li>b. Agregar: informar el nombre del alumno con mejor promedio.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Prisma rectangular</div>
+        <ul>
+          <li>Leer ancho, alto y profundidad. Informar volumen (<code>prof*ancho*alto</code>) y área total (<code>2*(prof*alto + prof*ancho + alto*ancho)</code>).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Casamientos 2025</div>
+        <ul>
+          <li>a. Definir un registro para almacenar la fecha de un casamiento.</li>
+          <li>b. Módulo que lea una fecha y la retorne.</li>
+          <li>c. Programa que lea fechas hasta ingresar año 2026, informando: cantidad de casamientos en verano (dic/ene/feb) y en los primeros 15 días de abril.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Bicicletería (6 sucursales, 12 meses)</div>
+        <ul>
+          <li>De cada mes/sucursal: cantidad vendida, monto facturado, defectuosas, monto devuelto.</li>
+          <li>Implementar un programa que lea y procese esta información.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u6')">← 6 · Funciones</button><span class="page-indicator">7 / 16</span><button onclick="showPage('u8')">Siguiente: 8 · Corte de Control →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Registros: ejemplo sitios turísticos <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Operaciones con registros</h4>
+        <ul>
+          <li><strong>Leer:</strong> campo a campo</li>
+          <li><strong>Imprimir:</strong> campo a campo</li>
+          <li><strong>Comparar:</strong> campo a campo</li>
+          <li><strong>Asignar:</strong> usando <code>:=</code> directamente (ej: <code>r1 := r2</code>)</li>
+        </ul>
+        <h4>Ejercicio resuelto — sitios turísticos</h4>
+        <p>Leer sitios (nombre, provincia, cantidad de actividades, visitantes) hasta nombre = 'fin'. Informar: (a) nombre del sitio con más actividades, (b) cantidad con más de 20.000 visitantes.</p>
+        <pre><code><span class="kw">type</span>
+  sitio = <span class="kw">record</span>
+    nombre  : <span class="kw">string</span>;
+    prov    : <span class="kw">string</span>;
+    cantAct : <span class="kw">integer</span>;
+    cantVis : <span class="kw">integer</span>;
+  <span class="kw">end</span>;
+
+<span class="kw">var</span> sitioTur: sitio; cant, max: <span class="kw">integer</span>; nomMax: <span class="kw">string</span>;
+
+<span class="kw">begin</span>
+  cant := <span class="num">0</span>;  nomMax := <span class="str">''</span>;  max := -<span class="num">1</span>;
+  LeerRegistro(sitioTur);
+  <span class="kw">while</span> (sitioTur.nombre &lt;&gt; <span class="str">'fin'</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    actualizarMax(sitioTur.cantAct, sitioTur.nombre, max, nomMax);
+    <span class="kw">if</span> (sitioTur.cantVis > <span class="num">20000</span>) <span class="kw">then</span>
+      cant := cant + <span class="num">1</span>;
+    LeerRegistro(sitioTur);
+  <span class="kw">end</span>;
+  writeln(<span class="str">'Sitio con más actividades: '</span>, nomMax);
+  writeln(<span class="str">'Sitios con más de 20.000 visitas: '</span>, cant);
+<span class="kw">end.</span></code></pre>
+        <div class="trace">
+Necochea (act=10, vis=15000) → max=10, cant=0
+Ushuaia  (act=9,  vis=21000) → max=10, cant=1
+Bariloche(act=20, vis=20000) → max=20 (nomMax=Bariloche), cant=1
+San Rafa.(act=15, vis=10000) → max=20, cant=1
+fin → salida
+</div>
+        <h4>Ejemplo — radares (bucles anidados con registros)</h4>
+        <p>Para cada radar se leen N vehículos. Hay que calcular velocidad promedio, multados (vel &gt; velMax), y vehículo más rápido y más lento.</p>
+        <pre><code><span class="kw">type</span>
+  vehiculo = <span class="kw">record</span>
+    patente  : <span class="kw">string</span>;
+    velocidad: <span class="kw">real</span>;
+  <span class="kw">end</span>;
+  radar = <span class="kw">record</span>
+    codigo    : <span class="kw">integer</span>;
+    velMaxima : <span class="kw">real</span>;
+    cantVehiculos: <span class="kw">integer</span>;
+  <span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 Estrategia: un for externo por cada radar (hasta código=-1), y un for interno para leer los N vehículos de ese radar acumulando suma, máximo y mínimo.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 8 ─── -->
+  <section class="unit page" id="u8">
+    <div class="unit-header">
+      <div class="unit-num">8</div>
+      <div><h3>Corte de Control</h3><div class="classes">Clases 8–9 · Práctica 8</div></div>
+    </div>
+    <div class="unit-body">
+      <p><strong>Corte de control</strong>: procesar datos <em>agrupados y ordenados</em> por un criterio. Al cambiar el grupo, se procesa el resultado acumulado antes de empezar el nuevo.</p>
+      <div class="chips">
+        <span class="chip yellow">datos ordenados por grupo</span><span class="chip">variable de corte</span><span class="chip">ciclo externo / interno</span>
+      </div>
+      <pre><code><span class="cm">{ Estructura general de corte de control }</span>
+leer(item);
+<span class="kw">while</span> (no_fin) <span class="kw">do</span>
+<span class="kw">begin</span>
+  grupoActual := item.clave;
+  acum := <span class="num">0</span>;
+  <span class="kw">while</span> (no_fin) <span class="kw">and</span> (item.clave = grupoActual) <span class="kw">do</span>
+  <span class="kw">begin</span>
+    acum := acum + item.valor;
+    leer(item);
+  <span class="kw">end</span>;
+  procesar(grupoActual, acum); <span class="cm">{ resultado del grupo }</span>
+<span class="kw">end</span>;</code></pre>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 8 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Autos por marca</div>
+        <ul>
+          <li>Leer autos (marca, modelo, precio) ordenados por marca, hasta marca "ZZZ".</li>
+          <li>a. Precio promedio por marca.</li>
+          <li>b. Marca y modelo del auto más caro (global, no por grupo).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Concurso de Informática</div>
+        <ul>
+          <li>Leer exámenes (nombre, continente, puntaje 0–100) ordenados por continente, hasta nombre "zzz".</li>
+          <li>a. Participante con mejor calificación (global).</li>
+          <li>b. Cantidad de participantes por continente con puntaje &gt;90 (promocionados).</li>
+          <li>c. Promedio de aprobados (puntaje &gt;70) que no promocionaron, por continente.</li>
+          <li>d. Puntaje promedio de los europeos.</li>
+        </ul>
+        <div class="hint">💡 En este ejercicio, b, c y d se calculan dentro del ciclo interno (por grupo = continente). El punto a se calcula globalmente, actualizando el máximo en cada registro.</div>
+        <div class="ex-title">Ejercicio 3 — Centros de investigación</div>
+        <ul>
+          <li>Leer centros (nombre, universidad, investigadores, becarios) ordenados por universidad, hasta 0 investigadores.</li>
+          <li>a. Cantidad de centros por universidad.</li>
+          <li>b. Universidad con más investigadores en total.</li>
+          <li>c. Los dos centros con menor cantidad de becarios.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Microprocesadores por marca</div>
+        <ul>
+          <li>Leer microprocesadores (marca, línea, cores, velocidad GHz, nm transistores) ordenados por marca, hasta 0 cores.</li>
+          <li>a. Marca y línea de todos los procesadores con más de 2 cores y transistores ≤22nm.</li>
+          <li>b. Las dos marcas con mayor cantidad de procesadores de 14nm.</li>
+          <li>c. Cantidad de procesadores multicore (>1 core) de Intel o AMD con velocidad ≥2 GHz.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u7')">← 7 · Registros y Strings</button><span class="page-indicator">8 / 16</span><button onclick="showPage('u9')">Siguiente: 9 · Vectores →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Corte de control: ciudades por provincia <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>El problema</h4>
+        <p>Leer ciudades turísticas (provincia, nombre, actividades, visitantes) <strong>ordenadas por provincia</strong>, hasta 'fin'. Encontrar la provincia con más visitantes en total.</p>
+        <h4>Traza del algoritmo</h4>
+        <div class="trace">
+Bs. As. / Necochea  / vis=15.000 → provActual=Bs.As., acum=15.000
+Bs. As. / La Plata  / vis=21.000 → mismo grupo, acum=36.000
+Santa Cruz / El Chaltén / vis=20.000 → CORTE → actualizar max(Bs.As., 36.000)
+                                        provActual=Santa Cruz, acum=20.000
+Santa Cruz / El Calafate / vis=35.000 → mismo grupo, acum=55.000
+fin → CORTE → actualizar max(Santa Cruz, 55.000)
+Resultado: Santa Cruz con 55.000 visitantes</div>
+        <h4>Implementación</h4>
+        <pre><code>leer(ciudadTur);
+<span class="kw">while</span> (ciudadTur.prov &lt;&gt; <span class="str">'fin'</span>) <span class="kw">do</span> <span class="kw">begin</span>
+  provActual := ciudadTur.prov;
+  cantidad := <span class="num">0</span>;
+  <span class="cm">{ ciclo interno: acumular visitantes de esta provincia }</span>
+  <span class="kw">while</span> (ciudadTur.prov = provActual) <span class="kw">do</span> <span class="kw">begin</span>
+    cantidad := cantidad + ciudadTur.cantVis;
+    leer(ciudadTur);
+  <span class="kw">end</span>;
+  <span class="cm">{ al salir del while interno ya se leyó el 1er dato del próximo grupo }</span>
+  actualizarMax(cantidad, provActual, max, nomMax);
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">⚠️ Al salir del while interno <strong>NO se vuelve a leer</strong>: el último dato leído ya es el primero del próximo grupo (o 'fin'). Si se lee de nuevo se pierden datos.</div>
+        <div class="tip">⚠️ En el while interno la condición es <code>ciudadTur.prov = provActual</code>, <strong>no</strong> <code>ciudadTur.prov</code> directamente — la variable guardada es la que controla el grupo.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 9 ─── -->
+  <section class="unit page" id="u9">
+    <div class="unit-header">
+      <div class="unit-num">9</div>
+      <div><h3>Arreglos (Vectores)</h3><div class="classes">Clases 9–10 · Práctica 9</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Un <strong>vector</strong> almacena múltiples valores del mismo tipo accesibles por índice. Permite guardar datos en memoria y procesarlos en múltiples pasadas.</p>
+      <div class="chips">
+        <span class="chip">array[1..N] of tipo</span><span class="chip">índice</span><span class="chip green">dimensión lógica</span>
+      </div>
+      <pre><code><span class="kw">const</span> TAM = <span class="num">100</span>;
+<span class="kw">type</span> vector = <span class="kw">array</span>[<span class="num">1</span>..TAM] <span class="kw">of</span> <span class="kw">integer</span>;
+
+<span class="kw">procedure</span> <span class="fn">cargar</span>(<span class="kw">var</span> v: vector; <span class="kw">var</span> dimLog: <span class="kw">integer</span>);
+<span class="kw">var</span> num: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  dimLog := <span class="num">0</span>;
+  read(num);
+  <span class="kw">while</span> (num &lt;&gt; -<span class="num">1</span>) <span class="kw">and</span> (dimLog &lt; TAM) <span class="kw">do</span>
+  <span class="kw">begin</span>
+    dimLog := dimLog + <span class="num">1</span>;
+    v[dimLog] := num;
+    read(num);
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 9 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — ¿Qué valores tiene el vector?</div>
+        <pre><code><span class="kw">type</span> vnums = <span class="kw">array</span>[<span class="num">1</span>..<span class="num">10</span>] <span class="kw">of</span> <span class="kw">integer</span>;
+<span class="kw">var</span> numeros: vnums; i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i:=<span class="num">1</span> <span class="kw">to</span> <span class="num">10</span> <span class="kw">do</span> numeros[i] := i;        <span class="cm">{ 1er bloque }</span>
+  <span class="kw">for</span> i:=<span class="num">2</span> <span class="kw">to</span> <span class="num">10</span> <span class="kw">do</span> numeros[i] := numeros[i] + numeros[i-<span class="num">1</span>]; <span class="cm">{ 2do }</span>
+<span class="kw">end</span>.</code></pre>
+        <ul>
+          <li>a. ¿Qué valores tiene <code>numeros</code> al terminar el 1er bloque? (1,2,3,...,10)</li>
+          <li>b. ¿Qué valores al terminar el programa? (sumas acumuladas: 1,3,6,10,15,21,28,36,45,55)</li>
+          <li>c. Si el 2do for cambia a <code>for i:=1 to 9</code>, ¿cómo modificar para el mismo resultado?</li>
+          <li>d. ¿Qué pasa si el 2do bloque es <code>numeros[i+1] := numeros[i]</code>?</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Recorridos de impresión</div>
+        <ul>
+          <li>a. Módulo que imprima el vector de izquierda a derecha.</li>
+          <li>b. Módulo que imprima de derecha a izquierda.</li>
+          <li>c. Módulo que imprima desde la mitad hacia el inicio, luego desde la mitad+1 al final.</li>
+          <li>d. Módulo que imprima desde posición X hasta Y (puede ser hacia adelante o atrás).</li>
+          <li>e. Reimplementar a, b y c usando el módulo del punto d.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Módulos sobre vector de 100 enteros</div>
+        <ul>
+          <li><code>posicion(v, x)</code>: retorna la posición de x o -1 si no está.</li>
+          <li><code>intercambio(v, x, y)</code>: intercambia los valores de las posiciones x e y.</li>
+          <li><code>sumaVector(v)</code>: retorna la suma de todos los elementos.</li>
+          <li><code>promedio(v)</code>: retorna el promedio.</li>
+          <li><code>elementoMaximo(v)</code>: retorna la posición del mayor.</li>
+          <li><code>elementoMinimo(v)</code>: retorna la posición del menor.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Intercambio máximo-mínimo</div>
+        <ul>
+          <li>a. Leer 250 enteros, intercambiar la posición del mayor con la del menor e informar la operación.</li>
+          <li>b. Implementar un único módulo que encuentre máximo Y mínimo en un solo recorrido.</li>
+        </ul>
+        <div class="hint">💡 El ejercicio 4b es una optimización importante: en lugar de dos recorridos O(n) + O(n), un único O(n).</div>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u8')">← 8 · Corte de Control</button><span class="page-indicator">9 / 16</span><button onclick="showPage('u10')">Siguiente: 10 · Recorridos →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Vectores: números y registros <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Ejemplo 1 — Vector de 1500 enteros: informar posiciones mayores a 50</h4>
+        <pre><code><span class="kw">type</span> numeros = <span class="kw">array</span>[<span class="num">1</span>..<span class="num">1500</span>] <span class="kw">of</span> <span class="kw">integer</span>;
+
+<span class="kw">procedure</span> <span class="fn">cargar</span>(<span class="kw">var</span> v: numeros);
+<span class="kw">var</span> i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">1500</span> <span class="kw">do</span> read(v[i]);
+<span class="kw">end</span>;
+
+<span class="kw">procedure</span> <span class="fn">procesar</span>(v: numeros);
+<span class="kw">var</span> i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">1500</span> <span class="kw">do</span>
+    <span class="kw">if</span> (v[i] > <span class="num">50</span>) <span class="kw">then</span>
+      writeln(<span class="str">'El nro en posición '</span>, i, <span class="str">' es > 50'</span>);
+<span class="kw">end</span>;</code></pre>
+        <h4>Ejemplo 2 — Vector de registros (productos)</h4>
+        <pre><code><span class="kw">type</span>
+  producto = <span class="kw">record</span>
+    cod   : <span class="kw">integer</span>;
+    desc  : <span class="kw">string</span>;
+    precio: <span class="kw">real</span>;
+  <span class="kw">end</span>;
+  vecProductos = <span class="kw">array</span>[<span class="num">1</span>..<span class="num">100</span>] <span class="kw">of</span> producto;
+
+<span class="kw">procedure</span> <span class="fn">leer</span>(<span class="kw">var</span> p: producto);
+<span class="kw">begin</span>
+  read(p.cod);  read(p.desc);  read(p.precio);
+<span class="kw">end</span>;
+
+<span class="kw">procedure</span> <span class="fn">cargar</span>(<span class="kw">var</span> v: vecProductos);
+<span class="kw">var</span> i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">100</span> <span class="kw">do</span> leer(v[i]);
+<span class="kw">end</span>;
+
+<span class="kw">procedure</span> <span class="fn">procesar</span>(vp: vecProductos; <span class="kw">var</span> cant: <span class="kw">integer</span>);
+<span class="kw">var</span> i: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  cant := <span class="num">0</span>;
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">100</span> <span class="kw">do</span>
+    <span class="kw">if</span> (vp[i].precio > <span class="num">50</span>) <span class="kw">then</span>
+      cant := cant + <span class="num">1</span>;
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 Para acceder a un campo de un registro dentro de un vector: <code>v[i].campo</code>. El índice va antes del punto.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 10 ─── -->
+  <section class="unit page" id="u10">
+    <div class="unit-header">
+      <div class="unit-num">10</div>
+      <div><h3>Recorridos y Vector Contador</h3><div class="classes">Clase 10 · Práctica 10</div></div>
+    </div>
+    <div class="unit-body">
+      <p><strong>Recorrido total</strong> (for): analiza todos los elementos. <strong>Recorrido parcial</strong> (while): se detiene al encontrar lo buscado. Un <strong>vector contador</strong> usa posiciones como acumuladores.</p>
+      <pre><code><span class="cm">{ Vector contador: contar votos por candidato (1 a 5) }</span>
+<span class="kw">type</span> contadores = <span class="kw">array</span>[<span class="num">1</span>..<span class="num">5</span>] <span class="kw">of</span> <span class="kw">integer</span>;
+<span class="kw">var</span> cont: contadores; voto: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">5</span> <span class="kw">do</span> cont[i] := <span class="num">0</span>; <span class="cm">{ inicializar }</span>
+  read(voto);
+  <span class="kw">while</span> voto &lt;&gt; -<span class="num">1</span> <span class="kw">do</span>
+  <span class="kw">begin</span>
+    cont[voto] := cont[voto] + <span class="num">1</span>; <span class="cm">{ el voto es el índice }</span>
+    read(voto);
+  <span class="kw">end</span>;
+<span class="kw">end</span>.</code></pre>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 10 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Completar programa (cargarVector y modificarVectorySumar)</div>
+        <ul>
+          <li>El vector se define como un record con el arreglo y la dimensión lógica.</li>
+          <li><code>cargarVector</code>: leer reales hasta -1 o completar capacidad (150).</li>
+          <li><code>modificarVectorySumar</code>: incrementar cada elemento en n y retornar la suma total.</li>
+        </ul>
+        <div class="hint">💡 Como el vector y su dimL están encapsulados en un record, se pasa ese record por referencia (<code>var v: vector</code>).</div>
+        <div class="ex-title">Ejercicio 2 — 612 alumnos de Ciencia de Datos</div>
+        <ul>
+          <li>Leer 612 alumnos (nro inscripción, DNI, apellido, nombre, año de nacimiento).</li>
+          <li>a. Porcentaje de alumnos con DNI par.</li>
+          <li>b. Apellido y nombre de los <strong>dos</strong> alumnos de mayor edad.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Hasta 600 alumnos con centinela</div>
+        <ul>
+          <li>Igual que el anterior, pero la lectura finaliza cuando se ingresa DNI = -1 (máximo 600).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Biblioteca: préstamos por tipo (vector contador)</div>
+        <ul>
+          <li>Máximo 40 préstamos/día. De cada préstamo: nombre del lector, título, tipo (1–6).</li>
+          <li>a. Cargar hasta lector = 'FIN' o completar el vector.</li>
+          <li>b. Módulo que retorne cuántos préstamos hay de cada tipo (usa vector contador de tamaño 6).</li>
+          <li>c. Módulo que informe qué tipo tiene mayor cantidad.</li>
+          <li>d. Programa principal que integre todo.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 5 — Salarios con incremento</div>
+        <ul>
+          <li>Leer hasta 1500 salarios (fin: -1).</li>
+          <li>a. Módulo que incremente cada elemento del vector en X%.</li>
+          <li>b. Módulo que informe el sueldo promedio.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 6 — Galaxias del Grupo Local</div>
+        <ul>
+          <li>Leer las 53 galaxias (nombre, tipo 1–4, masa kg, distancia pársecs).</li>
+          <li>a. Cantidad de galaxias de cada tipo (vector contador de 4 posiciones).</li>
+          <li>b. Masa total de las 3 galaxias principales y su porcentaje sobre el total.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u9')">← 9 · Vectores</button><span class="page-indicator">10 / 16</span><button onclick="showPage('u11')">Siguiente: 11 · Búsqueda →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Recorridos, vector contador y dimensión lógica <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Recorrido total (FOR) vs parcial (WHILE)</h4>
+        <pre><code><span class="cm">{ TOTAL: todos los elementos → usa FOR }</span>
+<span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> <span class="num">1500</span> <span class="kw">do</span>
+  procesar(v[i]);
+
+<span class="cm">{ PARCIAL: hasta encontrar lo buscado → usa WHILE }</span>
+i := <span class="num">1</span>;
+<span class="kw">while</span> (i &lt; <span class="num">1500</span>) <span class="kw">and not</span> esPar(v[i]) <span class="kw">do</span>
+  i := i + <span class="num">1</span>;</code></pre>
+        <h4>Vector contador — dígitos del 0 al 9</h4>
+        <pre><code><span class="cm">{ Sin vector contador: muchos if anidados }</span>
+<span class="cm">{ Con vector contador: el dígito es el índice }</span>
+<span class="kw">type</span> vdigitos = <span class="kw">array</span>[<span class="num">0</span>..<span class="num">9</span>] <span class="kw">of</span> <span class="kw">integer</span>;
+<span class="kw">var</span> digitos: vdigitos; num: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  inicializar(digitos);    <span class="cm">{ poner todos en 0 }</span>
+  read(num);
+  <span class="kw">while</span> (num &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    digitos[num] := digitos[num] + <span class="num">1</span>;
+    read(num);
+  <span class="kw">end</span>;
+<span class="kw">end</span>.</code></pre>
+        <h4>Dimensión lógica — vector con record</h4>
+        <pre><code><span class="kw">type</span>
+  vectorDL = <span class="kw">record</span>
+    dimL   : <span class="kw">integer</span>;
+    numeros: <span class="kw">array</span>[<span class="num">1</span>..<span class="num">1500</span>] <span class="kw">of</span> <span class="kw">integer</span>;
+  <span class="kw">end</span>;
+
+<span class="kw">procedure</span> <span class="fn">cargar</span>(<span class="kw">var</span> v: vectorDL);
+<span class="kw">var</span> n: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  v.dimL := <span class="num">0</span>;
+  read(n);
+  <span class="kw">while</span> (n &lt;&gt; <span class="num">0</span>) <span class="kw">and</span> (v.dimL &lt; <span class="num">1500</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    v.dimL := v.dimL + <span class="num">1</span>;
+    v.numeros[v.dimL] := n;
+    read(n);
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 Al usar dimensión lógica, recorrés solo hasta <code>v.dimL</code> (no hasta la dimensión física). Así evitás procesar posiciones vacías.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 11 ─── -->
+  <section class="unit page" id="u11">
+    <div class="unit-header">
+      <div class="unit-num">11</div>
+      <div><h3>Búsqueda en Vector sin Orden</h3><div class="classes">Clase 11 · Práctica 11</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Si el vector <strong>no está ordenado</strong>, hay que recorrerlo secuencialmente hasta encontrar el elemento o llegar al final.</p>
+      <pre><code><span class="kw">function</span> <span class="fn">buscarSinOrden</span>(v: vector; dimLog, valor: <span class="kw">integer</span>): <span class="kw">boolean</span>;
+<span class="kw">var</span> pos: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  pos := <span class="num">1</span>;
+  <span class="kw">while</span> (pos &lt; dimLog) <span class="kw">and</span> (v[pos] &lt;&gt; valor) <span class="kw">do</span>
+    pos := pos + <span class="num">1</span>;
+  buscarSinOrden := (v[pos] = valor);
+<span class="kw">end</span>;</code></pre>
+      <div class="info-box"><span class="icon">💡</span> El orden de las condiciones en el <code>while</code> importa: primero verificar que <code>pos</code> no se salga del vector, luego comparar el elemento.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 11 <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 1 — Búsqueda en 500 enteros</div>
+        <ul>
+          <li>a. Módulo que reciba el vector (500 enteros) y un valor n, y retorne si n está o no.</li>
+          <li>b. Modificar considerando que el vector está <strong>ordenado ascendentemente</strong> (búsqueda binaria).</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Ventas del día (hasta 50)</div>
+        <ul>
+          <li>a. Cargar el vector con ventas (número de ticket + monto) hasta ticket=-1 o capacidad llena.</li>
+          <li>b. Módulo que reciba el vector y un número de ticket, e informe si se encuentra.</li>
+          <li>c. Programa principal que integre carga y búsqueda.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — 30 personas (nombre + edad)</div>
+        <ul>
+          <li>a. Módulo que reciba el vector y una edad, y determine si esa edad existe en el vector.</li>
+          <li>b. Informar el nombre de la persona si se encontró, o "No se encuentra almacenada".</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Biblioteca ordenada por título</div>
+        <ul>
+          <li>Vector de hasta 100 libros (código + título), ordenado alfabéticamente por título.</li>
+          <li>a. Módulo que reciba un título ingresado por teclado y retorne si está en el vector.</li>
+          <li>b. Informar en el programa principal si el libro se encontró o no.</li>
+        </ul>
+        <div class="hint">💡 Como el vector está ordenado, podés usar búsqueda binaria: si el título del medio es mayor al buscado, solo buscás en la mitad izquierda, si es menor en la mitad derecha.</div>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u10')">← 10 · Recorridos</button><span class="page-indicator">11 / 16</span><button onclick="showPage('u12')">Siguiente: 12 · Ordenación →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Búsqueda con y sin orden <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Búsqueda sin orden</h4>
+        <p>Recorrer hasta encontrar el valor O llegar al final. En el peor caso se revisa todo el vector.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">buscarSinOrden</span>(v: vector; valor: <span class="kw">integer</span>): <span class="kw">boolean</span>;
+<span class="kw">var</span> pos: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  pos := <span class="num">1</span>;
+  <span class="kw">while</span> (pos &lt; tam) <span class="kw">and</span> (v[pos] &lt;&gt; valor) <span class="kw">do</span>
+    pos := pos + <span class="num">1</span>;
+  buscarSinOrden := (v[pos] = valor);
+<span class="kw">end</span>;</code></pre>
+        <h4>Búsqueda con orden (ascendente)</h4>
+        <p>Se puede parar antes: si el elemento actual ya es mayor al buscado, el valor no puede estar más adelante.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">buscarConOrden</span>(v: vector; valor: <span class="kw">integer</span>): <span class="kw">boolean</span>;
+<span class="kw">var</span> pos: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  pos := <span class="num">1</span>;
+  <span class="kw">while</span> (pos &lt; tam) <span class="kw">and</span> (v[pos] &lt; valor) <span class="kw">do</span>
+    pos := pos + <span class="num">1</span>;
+  buscarConOrden := (v[pos] = valor);
+<span class="kw">end</span>;</code></pre>
+        <h4>Con dimensión lógica</h4>
+        <pre><code><span class="kw">function</span> <span class="fn">buscarConOrden</span>(v: vectorDL; valor: <span class="kw">integer</span>): <span class="kw">boolean</span>;
+<span class="kw">var</span> pos: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  pos := <span class="num">1</span>;
+  <span class="kw">while</span> (pos &lt;= v.dimL) <span class="kw">and</span> (v.datos[pos] &lt; valor) <span class="kw">do</span>
+    pos := pos + <span class="num">1</span>;
+  buscarConOrden := (pos &lt;= v.dimL) <span class="kw">and</span> (v.datos[pos] = valor);
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 Con dimensión lógica, la condición de salida agrega <code>pos &lt;= v.dimL</code> para evitar acceder a posiciones vacías fuera del rango lógico.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 12 ─── -->
+  <section class="unit page" id="u12">
+    <div class="unit-header">
+      <div class="unit-num">12</div>
+      <div><h3>Ordenación y Búsqueda Binaria</h3><div class="classes">Clase 12</div></div>
+    </div>
+    <div class="unit-body">
+      <p><strong>Método de selección</strong>: en cada pasada encuentra el mínimo del subvector restante y lo intercambia con la primera posición. Requiere n-1 pasadas para n elementos.</p>
+      <div class="chips">
+        <span class="chip">ordenamiento por selección</span><span class="chip green">búsqueda binaria</span><span class="chip yellow">n-1 pasadas</span>
+      </div>
+      <pre><code><span class="kw">procedure</span> <span class="fn">ordenar</span>(<span class="kw">var</span> v: vector; dim: <span class="kw">integer</span>);
+<span class="kw">var</span> i, j, posMin, aux: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> dim - <span class="num">1</span> <span class="kw">do</span>
+  <span class="kw">begin</span>
+    posMin := i;
+    <span class="kw">for</span> j := i + <span class="num">1</span> <span class="kw">to</span> dim <span class="kw">do</span>
+      <span class="kw">if</span> v[j] &lt; v[posMin] <span class="kw">then</span> posMin := j;
+    aux := v[i]; v[i] := v[posMin]; v[posMin] := aux;
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+      <div class="info-box"><span class="icon">💡</span> Una vez ordenado, la búsqueda binaria divide el rango a la mitad en cada paso — logarítmicamente más rápida que la búsqueda secuencial.</div>
+    </div>
+  
+
+  <div class="page-nav"><button onclick="showPage('u11')">← 11 · Búsqueda</button><span class="page-indicator">12 / 16</span><button onclick="showPage('u13')">Siguiente: 13 · Punteros y Listas →</button></div>
+
+<details class="exp-toggle">
+      <summary>💡 Explicación de la cátedra — Ordenamiento por selección: traza paso a paso <span class="arrow">▶</span></summary>
+      <div class="exp-body">
+        <h4>Cómo funciona: n-1 pasadas</h4>
+        <p>En cada pasada i, se busca el mínimo entre las posiciones i..n y se intercambia con la posición i.</p>
+        <div class="trace">
+Vector original: [35, 8, 5, 9, 100, 2, 6, 150]
+Pasada 1: mínimo=2 (pos 6) → intercambiar pos1↔pos6: [2, 8, 5, 9, 100, 35, 6, 150]
+Pasada 2: mínimo=5 (pos 3) → intercambiar pos2↔pos3: [2, 5, 8, 9, 100, 35, 6, 150]
+Pasada 3: mínimo=6 (pos 7) → intercambiar pos3↔pos7: [2, 5, 6, 9, 100, 35, 8, 150]
+Pasada 4: mínimo=8 (pos 7) → intercambiar pos4↔pos7: [2, 5, 6, 8, 100, 35, 9, 150]
+Pasada 5: mínimo=9 (pos 7) → intercambiar pos5↔pos7: [2, 5, 6, 8, 9, 35, 100, 150]
+Pasada 6: mínimo=35 (pos 6) → intercambiar pos6↔pos6: [2, 5, 6, 8, 9, 35, 100, 150]
+Pasada 7: mínimo=100 (pos 7) → ya está: [2, 5, 6, 8, 9, 35, 100, 150]  ✓</div>
+        <h4>Implementación</h4>
+        <pre><code><span class="kw">procedure</span> <span class="fn">Ordenar</span>(<span class="kw">var</span> v: numeros);
+<span class="kw">var</span> i, j, p, item: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  <span class="kw">for</span> i := <span class="num">1</span> <span class="kw">to</span> dimF - <span class="num">1</span> <span class="kw">do</span>
+  <span class="kw">begin</span>
+    p := i;                          <span class="cm">{ asumir que el mínimo está en i }</span>
+    <span class="kw">for</span> j := i + <span class="num">1</span> <span class="kw">to</span> dimF <span class="kw">do</span>
+      <span class="kw">if</span> (v[j] &lt; v[p]) <span class="kw">then</span> p := j; <span class="cm">{ encontrar posición del mínimo }</span>
+    <span class="cm">{ intercambio }</span>
+    item := v[p];
+    v[p] := v[i];
+    v[i] := item;
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+        <div class="tip">📌 El intercambio siempre usa una variable auxiliar (<code>item</code>). Sin ella, se pierde uno de los dos valores al sobreescribir.</div>
+      </div>
+    </details>
+
+</section>
+
+    
+
+  <hr />
+
+  <!-- ─── UNIDAD 13 ─── -->
+  <section class="unit page" id="u13">
+    <div class="unit-header">
+      <div class="unit-num">13</div>
+      <div><h3>Punteros y Listas Enlazadas</h3><div class="classes">Clase 13 · Práctica 13</div></div>
+    </div>
+    <div class="unit-body">
+      <p>Los vectores tienen tamaño <strong>fijo</strong>. La <strong>memoria dinámica</strong> permite pedir memoria en tiempo de ejecución. Una <strong>lista enlazada</strong> encadena nodos: cada uno tiene un dato y un puntero al siguiente.</p>
+      <div class="chips">
+        <span class="chip red">estático → tamaño fijo</span><span class="chip green">dinámico → crece/achica</span>
+        <span class="chip">puntero</span><span class="chip">nil</span><span class="chip">GenericLinkedList</span>
+      </div>
+      <pre><code><span class="kw">uses</span> GenericLinkedList;
+<span class="kw">type</span>
+  ListaE = <span class="kw">specialize</span> LinkedList&lt;<span class="kw">integer</span>&gt;;
+<span class="kw">var</span>
+  L: ListaE;
+<span class="kw">begin</span>
+  L := ListaE.create();
+  L.add(<span class="num">10</span>);  L.add(<span class="num">20</span>);  L.add(<span class="num">30</span>);
+  <span class="cm">{ recorrer }</span>
+  L.reset();
+  <span class="kw">while not</span> L.eol() <span class="kw">do</span>
+  <span class="kw">begin</span>
+    write(L.current());
+    L.next();
+  <span class="kw">end</span>;
+<span class="kw">end.</span></code></pre>
+      <table>
+        <tr><th>Estructura</th><th>Tamaño</th><th>Acceso por índice</th><th>Agregar/eliminar</th></tr>
+        <tr><td>Array</td><td>Fijo al compilar</td><td>✅ O(1)</td><td>❌ Costoso</td></tr>
+        <tr><td>Lista enlazada</td><td>Dinámico</td><td>❌ O(n)</td><td>✅ O(1)</td></tr>
+      </table>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 13 — Parte A <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Referencia de operaciones — GenericLinkedList</div>
+        <table style="font-size:.76rem; margin-bottom:12px">
+          <tr><th>Sintaxis</th><th>Semántica</th></tr>
+          <tr><td><code>L := Lista.create()</code></td><td>Crea lista vacía</td></tr>
+          <tr><td><code>L.reset()</code></td><td>Posiciona al inicio (antes de recorrer)</td></tr>
+          <tr><td><code>L.eol()</code></td><td>True si no hay más nodos</td></tr>
+          <tr><td><code>L.current()</code></td><td>Devuelve el nodo actual</td></tr>
+          <tr><td><code>L.next()</code></td><td>Avanza al siguiente nodo</td></tr>
+          <tr><td><code>L.add(elem)</code></td><td>Agrega al final</td></tr>
+          <tr><td><code>L.addFirst(elem)</code></td><td>Agrega al inicio (invierte orden)</td></tr>
+          <tr><td><code>L.setCurrent(elem)</code></td><td>Actualiza el nodo actual</td></tr>
+          <tr><td><code>L.removeCurrent()</code></td><td>Elimina el nodo actual</td></tr>
+        </table>
+        <div class="ex-title">Ejercicio 1 — Lista de enteros positivos (fin: 999)</div>
+        <ul>
+          <li>Cargar la lista. En un único recorrido calcular e informar:</li>
+          <li>a. Promedio de números.</li>
+          <li>b. Porcentaje de múltiplos de 3.</li>
+          <li>c. Mayor número.</li>
+          <li>d. Menor número.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 2 — Lista de reales</div>
+        <ul>
+          <li>a. Módulo que imprima la lista.</li>
+          <li>b. Módulo que retorne el porcentaje de números positivos.</li>
+          <li>c. Programa principal que invoque ambos módulos.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 3 — Analizar un programa dado</div>
+        <pre><code><span class="kw">procedure</span> <span class="fn">armarLista</span>(<span class="kw">var</span> le: ListaEnteros);
+<span class="kw">var</span> num: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  le := ListaEnteros.create();
+  read(num);
+  <span class="kw">while</span> (num &lt;&gt; <span class="num">0</span>) <span class="kw">do</span> <span class="kw">begin</span>
+    le.add(num);
+    read(num);
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+        <ul>
+          <li>a. ¿Qué hace el programa?</li>
+          <li>b. Si se lee la secuencia 80, 1, 63, 120, 0 → ¿cómo queda la lista?</li>
+          <li>c. Módulo que imprima los enteros de la lista.</li>
+          <li>d. Módulo que reciba la lista y un valor x, e informe los múltiplos de x.</li>
+        </ul>
+        <div class="ex-title">Ejercicio 4 — Módulos de análisis</div>
+        <ul>
+          <li><code>Maximo(L)</code>: retorna el elemento máximo.</li>
+          <li><code>Minimo(L)</code>: retorna el elemento mínimo.</li>
+          <li><code>Mayores(L, G)</code>: retorna la cantidad de elementos mayores a G.</li>
+          <li><code>Rango(L, X, Y)</code>: retorna la cantidad de elementos en el rango [X, Y].</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u12')">← 12 · Ordenación</button><span class="page-indicator">13 / 16</span><button onclick="showPage('u14')">Siguiente: 14 · Op. con Listas →</button></div></section>
+
+  <hr />
+
+  <!-- ─── UNIDAD 14 ─── -->
+  <section class="unit page" id="u14">
+    <div class="unit-header">
+      <div class="unit-num">14</div>
+      <div><h3>Operaciones con Listas (agregar, buscar, eliminar)</h3><div class="classes">Clase 14 · Práctica 13</div></div>
+    </div>
+    <div class="unit-body">
+      <p><code>addFirst</code> inserta al inicio (invierte el orden de carga). <code>add</code> inserta al final. <code>removeCurrent</code> elimina el nodo en la posición actual.</p>
+      <div class="chips">
+        <span class="chip">addFirst → orden invertido</span><span class="chip">add → orden natural</span>
+        <span class="chip green">removeCurrent</span><span class="chip">insertCurrent</span>
+      </div>
+      <pre><code><span class="cm">{ Agregar adelante → el último leído queda primero }</span>
+<span class="kw">procedure</span> <span class="fn">cargarInvertida</span>(<span class="kw">var</span> L: ListaE);
+<span class="kw">var</span> num: <span class="kw">integer</span>;
+<span class="kw">begin</span>
+  L := ListaE.create();
+  read(num);
+  <span class="kw">while</span> num &lt;&gt; -<span class="num">1</span> <span class="kw">do</span>
+  <span class="kw">begin</span>
+    L.addFirst(num);
+    read(num);
+  <span class="kw">end</span>;
+<span class="kw">end</span>;</code></pre>
+      <div class="info-box"><span class="icon">📌</span> Al recorrer una lista siempre hacer <code>L.reset()</code> antes del <code>while not L.eol()</code>. Si olvidás el reset, la lista puede estar en la posición final y <code>eol()</code> devuelve true inmediatamente.</div>
+    </div>
+
+    <details class="practica-toggle">
+      <summary>📝 Ejercicios de Práctica 13 — Parte B <span class="arrow">▶</span></summary>
+      <div class="practica-body">
+        <div class="ex-title">Ejercicio 5 — Empleados de "DotCom"</div>
+        <ul>
+          <li>Leer empleados (código, nombre, apellido, DNI, área, año de ingreso).</li>
+          <li>Almacenar la información separada en dos listas: empleados que ingresaron antes del 2010 y los que ingresaron a partir del 2010.</li>
+          <li>Procesar cada lista por separado para calcular estadísticas.</li>
+        </ul>
+        <div class="hint">💡 Para separar en dos listas, al leer cada empleado evaluá <code>if empleado.anioIngreso &lt; 2010</code> y usá <code>lista1.add()</code> o <code>lista2.add()</code>.</div>
+        <div class="ex-title">Conceptos a recordar</div>
+        <ul>
+          <li><strong>addFirst vs add:</strong> Cargando [1,2,3] con <code>addFirst</code> → lista queda [3,2,1]. Con <code>add</code> → [1,2,3].</li>
+          <li><strong>reset obligatorio:</strong> Siempre antes de recorrer la lista.</li>
+          <li><strong>setCurrent:</strong> Modifica el elemento actual sin moverse de posición.</li>
+          <li><strong>removeCurrent:</strong> Elimina el nodo actual; luego <code>current()</code> apunta al siguiente.</li>
+        </ul>
+      </div>
+    </details>
+  
+
+  <div class="page-nav"><button onclick="showPage('u13')">← 13 · Punteros y Listas</button><span class="page-indicator">14 / 16</span><button onclick="showPage('tabla-tipos')">Siguiente: Tipos de Datos →</button></div></section>
+
+  <hr />
+
+  <!-- TABLA TIPOS -->
+  <section class="unit page" id="tabla-tipos">
+    <div class="unit-header">
+      <div class="unit-num" style="background: linear-gradient(135deg,#34d399,#059669)">★</div>
+      <div><h3>Resumen: Tipos de Datos en Pascal</h3><div class="classes">Referencia rápida</div></div>
+    </div>
+    <div class="unit-body">
+      <table>
+        <tr><th>Tipo</th><th>Categoría</th><th>Valores ejemplo</th><th>Operadores clave</th></tr>
+        <tr><td><code>integer</code></td><td>Simple, numérico</td><td>0, 42, -7</td><td>+ - * div mod</td></tr>
+        <tr><td><code>real</code></td><td>Simple, numérico</td><td>3.14, -0.5</td><td>+ - * /</td></tr>
+        <tr><td><code>boolean</code></td><td>Simple, lógico</td><td>true, false</td><td>and or not</td></tr>
+        <tr><td><code>char</code></td><td>Simple, ordinal</td><td>'a', 'B', '!'</td><td>= &lt; &gt; &lt;&gt;</td></tr>
+        <tr><td><code>string</code></td><td>Compuesto</td><td>'Hola', 'ABC'</td><td>= &lt; &gt; +</td></tr>
+        <tr><td><code>record</code></td><td>Compuesto, definido por el programador</td><td>persona, fecha…</td><td>acceso con punto (.)</td></tr>
+        <tr><td><code>array</code></td><td>Compuesto, definido por el programador</td><td>array[1..100] of integer</td><td>acceso por índice [ ]</td></tr>
+        <tr><td>lista enlazada</td><td>Dinámico</td><td>nodo→nodo→nil</td><td>add, reset, eol, current…</td></tr>
+      </table>
+    </div>
+  
+
+  <div class="page-nav"><button onclick="showPage('u14')">← 14 · Op. con Listas</button><span class="page-indicator">15 / 16</span><button onclick="showPage('tabla-control')">Siguiente: Estructuras de Control →</button></div></section>
+
+  <hr />
+
+  <!-- TABLA CONTROL -->
+  <section class="unit page" id="tabla-control">
+    <div class="unit-header">
+      <div class="unit-num" style="background: linear-gradient(135deg,#fbbf24,#d97706)">★</div>
+      <div><h3>Resumen: Estructuras de Control</h3><div class="classes">Referencia rápida</div></div>
+    </div>
+    <div class="unit-body">
+      <table>
+        <tr><th>Estructura</th><th>Cuándo usarla</th><th>Ejecuciones</th></tr>
+        <tr><td><code>if-then-else</code></td><td>Decisión simple o múltiple</td><td>0 ó 1 vez por rama</td></tr>
+        <tr><td><code>while ... do</code></td><td>Cantidad desconocida; condición al inicio</td><td>0 o más veces</td></tr>
+        <tr><td><code>for i := A to B</code></td><td>Cantidad fija y conocida</td><td>Exactamente B−A+1</td></tr>
+      </table>
+      <div class="warn-box">⚠️ Usá <code>for</code> cuando sabés exactamente cuántas veces repetir. Usá <code>while</code> para todo lo demás, especialmente con centinelas o condiciones de negocio.</div>
+    </div>
+  
+
+  <div class="page-nav"><button onclick="showPage('tabla-tipos')">← Tipos de Datos</button><span class="page-indicator">16 / 16</span><button disabled>Siguiente →</button></div></section>
+
+</main>
+
+<script>
+  const pages    = document.querySelectorAll('section.page');
+  const navLinks = document.querySelectorAll('nav a[data-page]');
+  const mainEl   = document.querySelector('main');
+
+  function showPage(id) {
+    // 1. cerrar TODOS los <details> del sitio
+    document.querySelectorAll('details').forEach(d => { d.open = false; });
+
+    // 2. ocultar todas las páginas (usando style directo, más confiable que clases)
+    pages.forEach(p => {
+      p.style.display = 'none';
+      p.classList.remove('active');
+    });
+
+    // 3. mostrar la página destino
+    const target = document.getElementById(id);
+    if (target) {
+      target.style.display = 'block';
+      target.classList.add('active');
+    }
+
+    // 4. marcar link activo en el nav
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+
+    // 5. resetear scroll (rAF garantiza que el DOM ya está pintado)
+    requestAnimationFrame(() => {
+      mainEl.scrollTop = 0;
+      window.scrollTo(0, 0);
+    });
+
+    history.replaceState(null, '', '#' + id);
+  }
+
+  navLinks.forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+
+  // inicializar: ocultar todo, luego mostrar la página correcta
+  pages.forEach(p => { p.style.display = 'none'; });
+  showPage((location.hash.slice(1)) || 'u1');
+</script>
+</body>
+</html>
